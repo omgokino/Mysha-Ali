@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: url("her-pic.jpg") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+#yes:hover {
+  filter: brightness(1.05);
+}
+
+#yes:active {
+  transform: scale(0.98);
+}
+
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(8px) brightness(0.6);
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,0.12);
+    border-radius: 22px;
+    padding: 35px 45px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  h1 {
+    margin-bottom: 30px;
+    font-size: 32px;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 80px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  button {
+    border: none;
+    cursor: pointer;
+    padding: 22px 60px;
+    font-size: 26px;
+    border-radius: 999px;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+  }
+
+  #yes {
+    background: linear-gradient(135deg, #ff4fa3, #ff177f);
+    color: white;
+  }
+
+  #no {
+    background: #222;
+    color: white;
+  }
+
+  .shake {
+    animation: shake 0.25s;
+  }
+
+  @keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+  }
+
+  .heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 26px;
+    animation: floatUp 4s linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    to {
+      transform: translateY(-120vh);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+<div class="overlay"></div>
+
+<div class="container" id="box">
+  <h1 id="text">Will you be my lover?</h1>
+
+  <div class="buttons">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+</div>
+
+<script>
+  const text = document.getElementById("text");
+  const yes = document.getElementById("yes");
+  const no = document.getElementById("no");
+  const box = document.getElementById("box");
+
+  const messages = [
+    "Please?",
+    "Consider it again?",
+    "Are you really sure?",
+    "Don’t do this to me 😔",
+    "Last chance Mysha…",
+    "Okay now you’re just teasing"
+  ];
+
+  let noClicks = 0;
+  let finished = false;
+
+  no.onclick = () => {
+    if (finished) return;
+
+    box.classList.add("shake");
+    setTimeout(() => box.classList.remove("shake"), 250);
+
+    if (noClicks < messages.length) {
+      text.innerText = messages[noClicks];
+    }
+
+    noClicks++;
+
+    // Smooth scaling
+    const yesScale = 1 + noClicks * 0.25;
+    const noScale = Math.max(1 - noClicks * 0.1, 0.3);
+
+    yes.style.transform = `scale(${yesScale})`;
+    no.style.transform = `scale(${noScale})`;
+    no.style.opacity = noScale;
+
+    // After last message → force yes takeover
+    if (noClicks >= messages.length + 1) {
+      forceYes();
+    }
+  };
+
+  function forceYes() {
+    finished = true;
+
+    no.style.pointerEvents = "none";
+    no.style.opacity = "0";
+
+    yes.style.position = "fixed";
+    yes.style.inset = "0";
+    yes.style.width = "100vw";
+    yes.style.height = "100vh";
+    yes.style.borderRadius = "26px";
+    yes.style.margin = "20px";
+    yes.style.fontSize = "80px";
+    yes.style.transform = "scale(1)";
+    yes.style.innerText = "YES 💖";
+
+yes.style.boxShadow = `
+  0 0 0 10px rgba(255,255,255,0.35),
+  inset 0 0 0 4px rgba(255,255,255,0.6),
+  0 30px 80px rgba(0,0,0,0.5)
+`;
+
+    yes.style.zIndex = "999";
+  }
+
+  yes.onclick = () => {
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        width:100vw;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        background:#ff2f92;
+        color:white;
+        font-size:46px;
+        font-family:Poppins;
+      ">
+        i knew you’d pick yes 💕
+      </div>
+    `;
+    startHearts();
+  };
+
+  function startHearts() {
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }, 180);
+  }
+</script>
+</body>
+</html>
